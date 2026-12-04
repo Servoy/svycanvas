@@ -5,3 +5,5 @@
 /svycanvas.zip
 __screenshots__/
 .vitest-attachments/
+/.vitest/
+/coverage/

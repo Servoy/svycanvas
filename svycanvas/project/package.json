@@ -1,9 +1,11 @@
 {
   "name": "@servoy/svycanvas",
-  "version": "2026.9.2",
+  "exports": {
+    ".": "./src/public-api.ts"
+  },
+  "version": "2026.9.2-pre",
   "dependencies": {
-    "fabric": "^6",
-    "tslib": "*"
+    "fabric": "^7"
   },
   "license": "MIT",
   "repository": {

@@ -1,7 +1,8 @@
 {
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "cli": {
-    "analytics": "c73821cc-c3cd-481c-a275-0657b4a6c943"
+    "analytics": "c73821cc-c3cd-481c-a275-0657b4a6c943",
+    "packageManager": "pnpm"
   },
   "version": 1,
   "newProjectRoot": "projects",
@@ -9,21 +10,27 @@
     "@servoy/svycanvas": {
       "projectType": "library",
       "root": "project",
-      "sourceRoot": "project/src",
+      "sourceRoot": "project",
       "prefix": "lib",
       "architect": {
         "build": {
-          "builder": "@angular/build:ng-packagr",
+          "builder": "@angular/build:library",
           "options": {
             "tsConfig": "project/tsconfig.lib.json",
-            "project": "project/ng-package.json"
+            "outputPath": "dist/",
+            "assets": [
+              "project/styles.css"
+            ],
+            "allowedNonPeerDependencies": [
+              "fabric"
+            ]
           },
           "configurations": {
             "production": {
               "tsConfig": "project/tsconfig.lib.prod.json"
             },
             "development": {
-              "tsConfig": "project/tsconfig.lib.json"
+              "compilationMode": "full"
             }
           }
         },
@@ -32,6 +39,7 @@
           "options": {
             "tsConfig": "project/tsconfig.spec.json",
             "runner": "vitest",
+            "runnerConfig": "vitest-base.config.ts",
             "exclude": ["**/*.browser.spec.ts"]
           }
         },
@@ -40,6 +48,7 @@
           "options": {
             "tsConfig": "project/tsconfig.spec.json",
             "runner": "vitest",
+            "runnerConfig": "vitest-base.config.ts",
             "browsers": ["chromium"],
             "headless": true,
             "include": ["project/src/**/*.browser.spec.ts"]

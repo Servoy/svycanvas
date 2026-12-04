@@ -1097,7 +1097,6 @@ export class Canvas extends ServoyBaseComponent<HTMLDivElement> {
         this.canvas.on('mouse:wheel', (opt: any) => {
             if (!this.canvasOptions().ZoomOnMouseScroll) return;
             var delta = opt.e.deltaY;
-            var pointer = this.canvas.getPointer(opt.e);
             var zoom = this.canvas.getZoom();
             zoom = zoom + delta / 1000;
             if (zoom > 20) zoom = 20;
